@@ -13,16 +13,9 @@
   "modules-right": ["group/status"],
 
   "hyprland/workspaces": {
-    "format": "{icon}",
-    "format-icons": {
-      "active": "●",
-      "default": "○",
-      "empty": "○",
-      "urgent": "●",
-    },
-    "persistent-workspaces": { "*": 4 },
+    "format": "{name}",
     "disable-scroll": false,
-    "all-outputs": true,
+    "all-outputs": false,
     "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({workspace=\"-1\"})'",
     "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({workspace=\"+1\"})'",
   },
@@ -35,11 +28,11 @@
   "group/status": {
     "orientation": "horizontal",
     "modules": [
+      "hyprland/language",
       "cpu",
       "memory",
       "network",
       "pulseaudio",
-      "hyprland/language",
       "power-profiles-daemon",
       "battery",
     ],
@@ -52,7 +45,7 @@
   },
   "memory": {
     "interval": 5,
-    "format": " {percentage}%",
+    "format": " {percentage}%",
     "tooltip-format": "RAM: {used:0.1f} / {total:0.1f} GiB",
   },
   "network": {

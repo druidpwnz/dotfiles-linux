@@ -20,12 +20,46 @@
 
 -- See https://wiki.hypr.land/configuring/core/monitors/
 hl.monitor({
-	output = "",
-	mode = "preferred",
-	position = "auto",
+	output = "HDMI-A-1",
+	mode = "1920x1080@60",
+	position = "0x0",
 	scale = 1,
 })
 
+hl.monitor({
+	output = "eDP-1",
+	mode = "1920x1080@60",
+	position = "-1920x0",
+	scale = 1,
+})
+
+hl.monitor({
+	output = "DP-2",
+	mode = "1366x768@60",
+	position = "-3286x0",
+	scale = 1,
+})
+
+local primary = "HDMI-A-1"
+local secondary = "eDP-1"
+
+-- Primary: workspaces 1–9
+for i = 1, 9 do
+	hl.workspace_rule({
+		workspace = tostring(i),
+		monitor = primary,
+		persistent = true,
+		default = i == 1,
+	})
+end
+
+-- Secondary: workspace 10 (Win + 0)
+hl.workspace_rule({
+	workspace = "10",
+	monitor = secondary,
+	persistent = true,
+	default = true,
+})
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
