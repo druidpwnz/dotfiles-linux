@@ -1,0 +1,145 @@
+/* Muted Dracula — three floating islands */
+@define-color crust     #1e1e2a;
+@define-color mantle    #242732;
+@define-color base      #282a37;
+@define-color surface   #44475a;
+@define-color border    #4d505c;
+@define-color text      #f8f8f2;
+@define-color comment   #6272a4;
+@define-color lavender  #ccaafc;
+@define-color purple    #bd93f9;
+@define-color pink      #ff79c6;
+@define-color cyan      #8be9fd;
+@define-color green     #50fa7b;
+@define-color yellow    #f1fa8c;
+@define-color red       #ff5555;
+
+* {
+  font-family:
+    "JetBrainsMono Nerd Font", "Symbols Nerd Font", "DejaVu Sans Mono",
+    monospace;
+  font-size: 13px;
+  font-weight: normal;
+  border: none;
+  min-height: 0;
+}
+
+window#waybar {
+  background-color: transparent;
+  color: @text;
+}
+
+#workspaces,
+#clock,
+#status {
+  background-color: @base;
+  border-radius: 16px;
+  padding: 0 10px;
+}
+
+#workspaces {
+  padding: 0 7px;
+}
+
+#workspaces button {
+  background: transparent;
+  color: @comment;
+  border: none;
+  border-radius: 12px;
+  box-shadow: none;
+  text-shadow: none;
+  min-width: 0;
+  padding: 0 8px;
+}
+
+#workspaces button.active {
+  color: @purple;
+}
+
+#workspaces button:hover {
+  background: @surface;
+  color: @lavender;
+  box-shadow: none;
+}
+
+#workspaces button.urgent {
+  color: @red;
+}
+
+#clock {
+  color: @lavender;
+  padding: 0 15px;
+  font-weight: 500;
+}
+
+#cpu,
+#memory,
+#network,
+#pulseaudio,
+#battery {
+  padding: 0 7px;
+}
+
+#cpu {
+  color: @purple;
+}
+#memory {
+  color: @purple;
+}
+#network {
+  color: @text;
+}
+#pulseaudio {
+  color: @text;
+}
+#battery {
+  color: @green;
+}
+#language {
+  color: @purple;
+  font-weight: bold;
+  padding: 0 7px;
+}
+
+#power-profiles-daemon {
+  padding: 0 7px;
+}
+
+#power-profiles-daemon.performance {
+  color: #ffb86c;
+}
+
+#power-profiles-daemon.balanced {
+  color: #bd93f9;
+}
+
+#power-profiles-daemon.power-saver {
+  color: #50fa7b;
+}
+
+#network.disconnected,
+#pulseaudio.muted {
+  color: @comment;
+}
+
+#battery.warning:not(.charging):not(.plugged) {
+  color: @yellow;
+}
+#battery.critical:not(.charging):not(.plugged) {
+  color: @red;
+}
+#battery.charging,
+#battery.plugged {
+  color: @green;
+}
+
+tooltip {
+  background-color: @mantle;
+  border: 1px solid @border;
+  border-radius: 10px;
+}
+
+tooltip label {
+  color: @text;
+  padding: 4px;
+}

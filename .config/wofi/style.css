@@ -1,0 +1,81 @@
+@define-color base      #282a37;
+@define-color mantle    #242732;
+@define-color crust     #1e1e2a;
+@define-color selection #44475a;
+@define-color border    #4d505c;
+@define-color text      #f8f8f2;
+@define-color comment   #6272a4;
+@define-color purple    #bd93f9;
+@define-color lavender  #ccaafc;
+@define-color pink      #ff79c6;
+
+* {
+  font-family: "JetBrainsMono Nerd Font", monospace;
+  font-size: 13px;
+  outline: none;
+}
+
+window,
+#window {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+#outer-box {
+  background-color: @base;
+  border: 1px solid @border;
+  border-radius: 16px;
+  padding: 12px;
+}
+
+#inner-box {
+  background-color: transparent;
+}
+
+#input {
+  background-color: @mantle;
+  color: @text;
+  border: none;
+  border-radius: 10px;
+  box-shadow: none;
+  padding: 12px;
+  margin-bottom: 10px;
+  caret-color: @purple;
+}
+
+#input:focus {
+  box-shadow: inset 0 0 0 1px @purple;
+}
+
+#input image {
+  color: @purple;
+}
+
+#scroll {
+  background-color: transparent;
+}
+
+#entry {
+  background-color: transparent;
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 2px 0;
+}
+
+#entry:selected {
+  background-color: @selection;
+}
+
+#text {
+  color: @text;
+  margin-left: 10px;
+}
+
+#text:selected {
+  color: @lavender;
+}
+
+#img {
+  margin-right: 8px;
+}

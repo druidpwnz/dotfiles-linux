@@ -1,0 +1,105 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "margin-top": 8,
+  "margin-left": 10,
+  "margin-right": 10,
+  "margin-bottom": 3,
+  "fixed-center": true,
+
+  "modules-left": ["hyprland/workspaces"],
+  "modules-center": ["clock"],
+  "modules-right": ["group/status"],
+
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+      "active": "●",
+      "default": "○",
+      "empty": "○",
+      "urgent": "●",
+    },
+    "persistent-workspaces": { "*": 4 },
+    "disable-scroll": false,
+    "all-outputs": true,
+    "on-scroll-up": "hyprctl dispatch 'hl.dsp.focus({workspace=\"-1\"})'",
+    "on-scroll-down": "hyprctl dispatch 'hl.dsp.focus({workspace=\"+1\"})'",
+  },
+
+  "clock": {
+    "format": "{:%a %d %b · %H:%M}",
+    "tooltip-format": "{:%A, %d %B %Y}",
+  },
+
+  "group/status": {
+    "orientation": "horizontal",
+    "modules": [
+      "cpu",
+      "memory",
+      "network",
+      "pulseaudio",
+      "hyprland/language",
+      "power-profiles-daemon",
+      "battery",
+    ],
+  },
+
+  "cpu": {
+    "interval": 5,
+    "format": " {usage}%",
+    "tooltip": true,
+  },
+  "memory": {
+    "interval": 5,
+    "format": " {percentage}%",
+    "tooltip-format": "RAM: {used:0.1f} / {total:0.1f} GiB",
+  },
+  "network": {
+    "interval": 5,
+    "format-wifi": "",
+    "format-ethernet": "󰈀",
+    "format-disconnected": "󰖪",
+    "tooltip-format-wifi": "{essid} · {signalStrength}%\n{ipaddr}",
+    "tooltip-format-ethernet": "{ifname} · {ipaddr}",
+    "tooltip-format-disconnected": "Disconnected",
+    "on-click": "nm-connection-editor",
+  },
+  "pulseaudio": {
+    "format": "{icon}",
+    "format-muted": "󰖁",
+    "format-icons": {
+      "default": ["", "", ""],
+    },
+    "tooltip-format": "{desc} · {volume}%",
+    "scroll-step": 5,
+    "on-click": "pavucontrol-qt",
+  },
+  "battery": {
+    "interval": 30,
+    "states": { "warning": 30, "critical": 15 },
+    "format": "{icon}",
+    "format-charging": "󰂄",
+    "format-plugged": "",
+    "format-icons": ["", "", "", "", ""],
+    "tooltip-format": "Battery: {capacity}%",
+  },
+  "hyprland/language": {
+    "format": "{}",
+    "format-en": "EN",
+    "format-ru": "RU",
+    "format-uk": "UA",
+    "tooltip": false,
+    "on-click": "hyprctl switchxkblayout all next",
+  },
+  "power-profiles-daemon": {
+    "format": "{icon}",
+    "tooltip": true,
+    "tooltip-format": "Power profile: {profile}",
+    "format-icons": {
+      "performance": "",
+      "balanced": "",
+      "power-saver": "",
+    },
+  },
+}

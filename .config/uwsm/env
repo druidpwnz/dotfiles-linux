@@ -1,0 +1,2 @@
+export QT_QPA_PLATFORMTHEME=kde
+export GTK_THEME=Breeze
