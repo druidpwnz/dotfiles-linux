@@ -7,7 +7,7 @@ TERM = "xterm-256color"
 
 [window]
 padding = { x = 8, y = 6 }
-opacity = 0.98                     # needs a compositor (picom etc.) on X11
+opacity = 0.95                     # needs a compositor (picom etc.) on X11
 decorations = "Full"               # "None" if your WM handles borders
 startup_mode = "Windowed"          # or "Maximized"
 dynamic_title = true

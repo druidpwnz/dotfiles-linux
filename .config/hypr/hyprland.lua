@@ -85,6 +85,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("waybar")
 	hl.exec_cmd("systemctl --user start mako.service")
 	hl.exec_cmd("uwsm app -- /usr/libexec/kf6/polkit-kde-authentication-agent-1")
+	hl.exec_cmd("/usr/libexec/pam_kwallet_init")
 end)
 
 -------------------------------
@@ -349,7 +350,7 @@ hl.bind("SHIFT + Print", hl.dsp.exec_cmd('grim -g "$(slurp)" "$HOME/Pictures/scr
 hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprlock"))
 
 -- Power menu
-hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("~/.local/bin/power-menu"))
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("~/.config/wofi/scripts/power-menu"))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]
@@ -433,6 +434,14 @@ hl.window_rule({
 	no_focus = true,
 })
 
+-- Floating system utilities
+hl.window_rule({
+	match = {
+		class = "^(blueman-manager|nm-applet|nm-connection-editor|pavucontrol-qt|feh)$",
+	},
+	float = true,
+	center = true,
+})
 -- Layer rules also return a handle.
 -- local overlayLayerRule = hl.layer_rule({
 --     name  = "no-anim-overlay",
