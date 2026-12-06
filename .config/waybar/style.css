@@ -20,7 +20,7 @@
 
 * {
   font-family: "JetBrains Mono", "Symbols Nerd Font", monospace;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: normal;
   border: none;
   min-height: 0;
@@ -70,15 +70,21 @@ window#waybar {
 }
 
 #workspaces button label {
-  font-family: "JetBrains Mono";
-  font-size: 13px;
   font-weight: normal;
   padding: 0;
   margin: 0;
 }
 
 #workspaces button.active {
-  color: @purple;
+  background: @purple;
+  color: @base;
+  box-shadow: none;
+}
+
+#workspaces button.active:hover {
+  background: @lavender;
+  color: @base;
+  box-shadow: none;
 }
 
 #workspaces button:hover {
@@ -107,7 +113,7 @@ window#waybar {
 #battery,
 #language,
 #power-profiles-daemon {
-  padding: 0 6px;
+  padding: 0 7px;
   margin: 0;
 }
 
@@ -123,11 +129,12 @@ window#waybar {
 
 #language {
   color: @purple;
+  font-weight: bold;
   min-width: 18px;
 }
 
 #battery {
-  color: @green;
+  color: @purple;
 }
 
 /* Power profiles */
@@ -168,6 +175,33 @@ window#waybar {
 #battery.charging,
 #battery.plugged {
   color: @green;
+}
+
+#bluetooth {
+  color: @purple;
+}
+
+#bluetooth.connected {
+  color: @purple;
+}
+
+#bluetooth.disabled,
+#bluetooth.off {
+  color: @comment;
+}
+
+#backlight {
+  color: @purple;
+  padding: 0 7px;
+}
+
+#custom-power {
+  color: @purple;
+  padding: 0 8px;
+}
+
+#custom-power:hover {
+  color: @red;
 }
 
 /* Tooltips */

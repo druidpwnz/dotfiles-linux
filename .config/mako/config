@@ -1,0 +1,29 @@
+font=JetBrains Mono 11
+background-color=#282a37
+text-color=#f8f8f2
+border-color=#bd93f9
+progress-color=over #44475a
+
+width=340
+height=120
+margin=10
+padding=12
+border-size=2
+border-radius=14
+
+anchor=top-right
+layer=overlay
+
+icons=1
+max-icon-size=40
+icon-path=/usr/share/icons/Papirus-Dark
+
+default-timeout=5000
+max-visible=3
+
+[urgency=low]
+border-color=#6272a4
+
+[urgency=critical]
+border-color=#ff5555
+default-timeout=0

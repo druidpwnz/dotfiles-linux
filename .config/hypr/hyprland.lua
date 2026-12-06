@@ -48,7 +48,7 @@ for i = 1, 9 do
 	hl.workspace_rule({
 		workspace = tostring(i),
 		monitor = primary,
-		persistent = true,
+		persistent = false,
 		default = i == 1,
 	})
 end
@@ -57,7 +57,7 @@ end
 hl.workspace_rule({
 	workspace = "10",
 	monitor = secondary,
-	persistent = true,
+	persistent = false,
 	default = true,
 })
 ---------------------
@@ -83,6 +83,8 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("nm-applet")
 	hl.exec_cmd("hyprpaper")
 	hl.exec_cmd("waybar")
+	hl.exec_cmd("systemctl --user start mako.service")
+	hl.exec_cmd("uwsm app -- /usr/libexec/kf6/polkit-kde-authentication-agent-1")
 end)
 
 -------------------------------
@@ -318,9 +320,36 @@ hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }))
 hl.bind(mainMod .. " + K", hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + J", hl.dsp.focus({ direction = "down" }))
 
+-- Move windows
+hl.bind(mainMod .. " + SHIFT + H", hl.dsp.window.move({ direction = "left" }))
+hl.bind(mainMod .. " + SHIFT + J", hl.dsp.window.move({ direction = "down" }))
+hl.bind(mainMod .. " + SHIFT + K", hl.dsp.window.move({ direction = "up" }))
+hl.bind(mainMod .. " + SHIFT + L", hl.dsp.window.move({ direction = "right" }))
+
+-- Switch monitors
+hl.bind(mainMod .. " + CTRL + H", hl.dsp.focus({ monitor = "l" }))
+hl.bind(mainMod .. " + CTRL + L", hl.dsp.focus({ monitor = "r" }))
+
+-- Move windows between monitors
+hl.bind(mainMod .. " + CTRL + SHIFT + H", hl.dsp.window.move({ monitor = "l", follow = true }))
+hl.bind(mainMod .. " + CTRL + SHIFT + L", hl.dsp.window.move({ monitor = "r", follow = true }))
+
 -- Maximized and fullscreen
 hl.bind("SUPER + SHIFT + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
+
+-- Screenshot selected region to clipboard
+hl.bind("Print", hl.dsp.exec_cmd('grim -g "$(slurp -b 282a3766 -c bd93f9ff -s 44475a33 -w 2)" - | wl-copy'))
+-- Screenshot all monitors to clipboard
+hl.bind("SUPER + Print", hl.dsp.exec_cmd("grim - | wl-copy"))
+-- Screenshot selected region to file
+hl.bind("SHIFT + Print", hl.dsp.exec_cmd('grim -g "$(slurp)" "$HOME/Pictures/screenshot-$(date +%F_%H-%M-%S).png"'))
+
+-- Lock screen
+hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprlock"))
+
+-- Power menu
+hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd("~/.local/bin/power-menu"))
 
 -- Switch workspaces with mainMod + [0-9]
 -- Move active window to a workspace with mainMod + SHIFT + [0-9]

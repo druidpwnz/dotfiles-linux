@@ -29,12 +29,13 @@
     "orientation": "horizontal",
     "modules": [
       "hyprland/language",
-      "cpu",
-      "memory",
+      "bluetooth",
       "network",
       "pulseaudio",
+      "backlight",
       "power-profiles-daemon",
       "battery",
+      "custom/power",
     ],
   },
 
@@ -58,6 +59,16 @@
     "tooltip-format-disconnected": "Disconnected",
     "on-click": "nm-connection-editor",
   },
+
+  "bluetooth": {
+    "format": "",
+    "format-disabled": "󰂲",
+    "format-connected": "󰂱",
+    "tooltip-format": "Bluetooth: {status}",
+    "tooltip-format-connected": "{device_alias}",
+    "on-click": "blueman-manager",
+  },
+
   "pulseaudio": {
     "format": "{icon}",
     "format-muted": "󰖁",
@@ -94,5 +105,18 @@
       "balanced": "",
       "power-saver": "",
     },
+  },
+
+  "backlight": {
+    "format": "{icon}",
+    "format-icons": ["󰃞", "󰃟", "󰃠"],
+    "scroll-step": 5,
+    "tooltip-format": "Brightness: {percent}%",
+  },
+
+  "custom/power": {
+    "format": "",
+    "tooltip": false,
+    "on-click": "~/.config/wofi/scripts/power-menu",
   },
 }
