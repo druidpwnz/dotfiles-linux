@@ -5,8 +5,10 @@
 @define-color base      #282a37;
 @define-color surface   #44475a;
 @define-color border    #4d505c;
+@define-color rim       #514763;
 @define-color text      #f8f8f2;
 @define-color comment   #6272a4;
+@define-color muted     #a7a9c0;
 @define-color lavender  #ccaafc;
 @define-color purple    #bd93f9;
 @define-color pink      #ff79c6;
@@ -39,6 +41,7 @@ window#waybar {
 #clock,
 #status {
   background-color: @base;
+  border: 1px solid @rim;
   border-radius: 16px;
 }
 
@@ -51,26 +54,26 @@ window#waybar {
 }
 
 #status {
-  padding: 0 6px;
+  padding: 0 5px;
 }
 
 /* Workspaces */
 
 #workspaces button {
   background: transparent;
-  color: @comment;
+  color: @muted;
   border: none;
   border-radius: 12px;
   box-shadow: none;
   text-shadow: none;
-  min-width: 24px;
+  min-width: 26px;
   min-height: 0;
   padding: 0;
   margin: 3px 0;
 }
 
 #workspaces button label {
-  font-weight: normal;
+  font-weight: 500;
   padding: 0;
   margin: 0;
 }
@@ -106,15 +109,27 @@ window#waybar {
 
 /* Status modules */
 
-#cpu,
-#memory,
+#language,
+#bluetooth,
 #network,
 #pulseaudio,
+#backlight,
+#power-profiles-daemon,
 #battery,
-#language,
-#power-profiles-daemon {
-  padding: 0 7px;
+#custom-power {
+  min-width: 22px;
+  padding: 0 2px;
   margin: 0;
+}
+
+#bluetooth,
+#network,
+#pulseaudio,
+#backlight,
+#power-profiles-daemon,
+#battery,
+#custom-power {
+  font-size: 15px;
 }
 
 #cpu,
@@ -128,9 +143,8 @@ window#waybar {
 }
 
 #language {
-  color: @purple;
+  color: @lavender;
   font-weight: bold;
-  min-width: 18px;
 }
 
 #battery {
@@ -138,10 +152,6 @@ window#waybar {
 }
 
 /* Power profiles */
-
-#power-profiles-daemon {
-  min-width: 16px;
-}
 
 #power-profiles-daemon.performance {
   color: @orange;
@@ -192,12 +202,10 @@ window#waybar {
 
 #backlight {
   color: @purple;
-  padding: 0 7px;
 }
 
 #custom-power {
   color: @purple;
-  padding: 0 8px;
 }
 
 #custom-power:hover {

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+
+choice=$(printf '%s\n' \
+    "  Lock" \
+    "󰍃  Log out" \
+    "󰜉  Reboot" \
+    "  Shutdown" \
+    "󰅖  Cancel" |
+    wofi --dmenu --width 260 --height 280 --prompt "Power")
+
+case "$choice" in
+*Lock) hyprlock ;;
+*"Log out") uwsm stop ;;
+*Reboot) systemctl reboot ;;
+*Shutdown) systemctl poweroff ;;
+esac

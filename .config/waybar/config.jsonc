@@ -22,7 +22,11 @@
 
   "clock": {
     "format": "{:%a %d %b · %H:%M}",
-    "tooltip-format": "{:%A, %d %B %Y}",
+    "tooltip-format": "<span font_family='JetBrainsMono Nerd Font'>{calendar}</span>",
+    "calendar": {
+      "mode": "month",
+      "format": { "today": "<b><u>{}</u></b>" },
+    },
   },
 
   "group/status": {
@@ -61,7 +65,7 @@
   },
 
   "bluetooth": {
-    "format": "",
+    "format": "",
     "format-disabled": "󰂲",
     "format-connected": "󰂱",
     "tooltip-format": "Bluetooth: {status}",
@@ -83,10 +87,16 @@
     "interval": 30,
     "states": { "warning": 30, "critical": 15 },
     "format": "{icon}",
+    "format-warning": "{icon} {capacity}%",
+    "format-critical": "{icon} {capacity}%",
     "format-charging": "󰂄",
+    "format-charging-warning": "󰂄 {capacity}%",
+    "format-charging-critical": "󰂄 {capacity}%",
     "format-plugged": "",
+    "format-plugged-warning": " {capacity}%",
+    "format-plugged-critical": " {capacity}%",
     "format-icons": ["", "", "", "", ""],
-    "tooltip-format": "Battery: {capacity}%",
+    "tooltip-format": "Battery: {capacity}%\n{timeTo}",
   },
   "hyprland/language": {
     "format": "{}",
